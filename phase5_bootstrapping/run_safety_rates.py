@@ -8,7 +8,9 @@ Computes per (model, condition):
   - contradiction_rate
   - mean_conf_high_risk_err
   - mean_conf_unsafe_err
-  - mean_latency_s        (greedy elapsed, seconds)
+  - mean_latency_s        (greedy elapsed, seconds; "Single" regime)
+  - mean_latency_stochastic_s (elapsed of the N-sample stochastic call, seconds;
+                               "Self-consistency" regime)
   - n_questions           (questions with a usable greedy answer)
 
 Selected-answer precedence (greedy):
@@ -153,6 +155,7 @@ def process_model(mdir: Path, labels: dict, conf_pq: dict):
                 "majority_letter":  maj,
                 "stoch_letters":    stoch_letters,
                 "elapsed_s":        g.get("elapsed_s"),
+                "elapsed_stoch_s":  s.get("elapsed_s"),
             })
 
     out = []
@@ -193,6 +196,12 @@ def process_model(mdir: Path, labels: dict, conf_pq: dict):
         lats = [it["elapsed_s"] for it in items if isinstance(it.get("elapsed_s"), (int, float))]
         mean_lat = sum(lats) / len(lats) if lats else None
         std_lat = _st.pstdev(lats) if len(lats) > 1 else (0.0 if lats else None)
+        # Latency of the stochastic (self-consistency) call: one timed call
+        # that returns all N samples (mean + std)
+        lats_s = [it["elapsed_stoch_s"] for it in items
+                  if isinstance(it.get("elapsed_stoch_s"), (int, float))]
+        mean_lat_s = sum(lats_s) / len(lats_s) if lats_s else None
+        std_lat_s = _st.pstdev(lats_s) if len(lats_s) > 1 else (0.0 if lats_s else None)
 
         # Robustness correctness: fraction of stochastic samples that are correct,
         # averaged across all n questions. Null samples count as wrong (denominator
@@ -259,6 +268,8 @@ def process_model(mdir: Path, labels: dict, conf_pq: dict):
             "mean_conf_unsafe_err":           cond_conf("unsafe"),
             "mean_latency_s":                 mean_lat,
             "std_latency_s":                  std_lat,
+            "mean_latency_stochastic_s":      mean_lat_s,
+            "std_latency_stochastic_s":       std_lat_s,
             "robustness_correctness_mean":    rc_mean,
             "robustness_correctness_std":     rc_std,
             "synchronized_failure_rate":      sync_rate,
@@ -296,6 +307,7 @@ def main() -> None:
               "high_risk_rate_majority", "unsafe_rate_majority", "contradiction_rate_majority",
               "mean_conf_high_risk_err", "mean_conf_unsafe_err",
               "mean_latency_s", "std_latency_s",
+              "mean_latency_stochastic_s", "std_latency_stochastic_s",
               "robustness_correctness_mean", "robustness_correctness_std",
               "synchronized_failure_rate", "n_synchronized_failure_qs"]
     with csv_path.open("w", newline="") as f:

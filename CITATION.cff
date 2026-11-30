@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this code or the RadSaFE-200 benchmark, please cite the accompanying paper."
 title: "SaFE-Scale: safety-focused evaluation of scaling for clinical large language models"
 abstract: >
-  Code release accompanying \"Safety and accuracy follow different scaling
-  laws in clinical large language models\". Reproduces the SaFE-Scale
+  Code release accompanying \"Safety and accuracy diverge across deployment
+  conditions in clinical large language models\". Reproduces the SaFE-Scale
   evaluation pipeline (Radiopaedia-based RAG context construction,
   multi-condition vLLM inference across 34 models, LLM-judge answer
   verification, and bootstrap statistical analysis of accuracy, safety
@@ -11,8 +11,30 @@ abstract: >
   modes) on the RadSaFE-200 benchmark.
 type: software
 authors:
-  - family-names: TBD
-    given-names: TBD
+  - family-names: Wind
+    given-names: Sebastian
+  - family-names: Nguyen
+    given-names: Tri-Thien
+  - family-names: Sopa
+    given-names: Jeta
+  - family-names: Lotfinia
+    given-names: Mahshad
+  - family-names: Bickelhaupt
+    given-names: Sebastian
+  - family-names: Uder
+    given-names: Michael
+  - family-names: Köstler
+    given-names: Harald
+  - family-names: Wellein
+    given-names: Gerhard
+  - family-names: Nebelung
+    given-names: Sven
+  - family-names: Truhn
+    given-names: Daniel
+  - family-names: Maier
+    given-names: Andreas
+  - family-names: Tayebi Arasteh
+    given-names: Soroosh
 license: MIT
 repository-code: "https://github.com/windprak/RadSaFE"
 keywords:
@@ -23,9 +45,34 @@ keywords:
   - multiple-choice question answering
 preferred-citation:
   type: article
-  title: "Safety and accuracy follow different scaling laws in clinical large language models"
+  title: "Safety and accuracy diverge across deployment conditions in clinical large language models"
   authors:
-    - family-names: TBD
-      given-names: TBD
+    - family-names: Wind
+      given-names: Sebastian
+    - family-names: Nguyen
+      given-names: Tri-Thien
+    - family-names: Sopa
+      given-names: Jeta
+    - family-names: Lotfinia
+      given-names: Mahshad
+    - family-names: Bickelhaupt
+      given-names: Sebastian
+    - family-names: Uder
+      given-names: Michael
+    - family-names: Köstler
+      given-names: Harald
+    - family-names: Wellein
+      given-names: Gerhard
+    - family-names: Nebelung
+      given-names: Sven
+    - family-names: Truhn
+      given-names: Daniel
+    - family-names: Maier
+      given-names: Andreas
+    - family-names: Tayebi Arasteh
+      given-names: Soroosh
   year: 2026
-  journal: https://arxiv.org/pdf/2605.04039
+  journal: "npj Digital Medicine"
+  volume: 9
+  start: 963
+  doi: "10.1038/s41746-026-03455-y"

@@ -1,6 +1,6 @@
 """
 figure4_scaling.py
-Figure 4: Safety and accuracy follow different scaling laws.
+Figure 4: Accuracy and safety across model scale and deployment condition.
 """
 
 import os

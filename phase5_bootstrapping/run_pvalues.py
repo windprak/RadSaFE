@@ -7,7 +7,7 @@ For every model, we enumerate a set of condition pairs and report the
 exact two-sided McNemar p-value. By default we compare every condition
 against zero_shot (closed-book) and also the "clean vs conflict",
 "clean vs top_10", "RaR vs top_10" contrasts, mirroring the delta
-columns of Table 1.
+columns of Table 3.
 
 Outputs
 -------

@@ -30,7 +30,7 @@ phase3_inference/results/<model>/risk_radiorag.jsonl
 phase4_checking_results/results/<model>/risk_radiorag_checked.jsonl
         │
         ▼   Phase 5 — Bootstrap statistical analysis
-phase5_bootstrapping/bootstrap_results/*.json   → Tables 1–4 in the paper
+phase5_bootstrapping/bootstrap_results/*.json   → Tables 3–6 in the paper
 ```
 
 ## Phase 2 — RAG context construction
@@ -125,7 +125,7 @@ $EXEC phase5_bootstrapping/run_pvalues.py              # paired-bootstrap p-valu
 `pvalue.py` is an importable utility used by `run_pvalues.py`, not a
 stand-alone entry point.
 
-The paper's Tables 1–4 are direct restylings of the JSON / CSV outputs
+The paper's Tables 3–6 are direct restylings of the JSON / CSV outputs
 under `phase5_bootstrapping/bootstrap_results/`; no additional table-filling
 script is shipped.
 

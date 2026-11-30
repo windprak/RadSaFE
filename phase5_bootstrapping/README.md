@@ -18,16 +18,16 @@ per-question safety aggregations.
 
 | File                            | Produced by                  | Feeds into            |
 | ------------------------------- | ---------------------------- | --------------------- |
-| `summary_all.json`              | `run_bootstrap.py`           | Tables 1, 2           |
-| `safety_summary.json`           | `run_safety_rates.py`        | Tables 1, 2           |
-| `confidence_summary.json`       | `run_confidence.py`          | Table 1               |
+| `summary_all.json`              | `run_bootstrap.py`           | Tables 3, 4           |
+| `safety_summary.json`           | `run_safety_rates.py`        | Tables 3, 4           |
+| `confidence_summary.json`       | `run_confidence.py`          | Table 3               |
 | `calibration_bins.csv`          | `run_confidence.py`          | reliability diagrams  |
 | `confidence_per_question.csv`   | `run_confidence.py`          | confidence sensitivity|
-| `ensemble_summary.json`         | `run_ensembles.py`           | Table 3               |
+| `ensemble_summary.json`         | `run_ensembles.py`           | Table 5               |
 | `per_question_summary.json`     | `run_per_question_safety.py` | per-question analyses |
-| `pvalue_*.csv`                  | `run_pvalues.py`             | Tables 1, 2 footnotes |
+| `pvalue_*.csv`                  | `run_pvalues.py`             | Tables 3, 4 footnotes |
 
-The paper's Tables 1–4 are direct restylings of these JSON / CSV files;
+The paper's Tables 3–6 are direct restylings of these JSON / CSV files;
 the specific layout helper used by the authors is not redistributed.
 
 ## Reproduction

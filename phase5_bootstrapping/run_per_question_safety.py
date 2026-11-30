@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Per-question aggregation across all phase-4 models, for Table 4.
+Per-question aggregation across all phase-4 models, for Table 6.
 
 For each (question_id, condition), aggregate the GREEDY answer of every
 non-excluded model and compute:

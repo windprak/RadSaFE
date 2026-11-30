@@ -57,13 +57,15 @@ import argparse
 import csv
 import json
 import math
+import os
 from collections import Counter
 from pathlib import Path
 from typing import Optional
 
-PHASE4_DIR = Path("/hnvme/workspace/v111dc10-final/phase4_checking_results/results")
-DEFAULT_OUT = Path("/hnvme/workspace/v111dc10-final/phase5_bootstrapping/bootstrap_results")
-MERGED_JSON = Path("/hnvme/workspace/v111dc10-final/datasets/risk_radiorag_full_merged.json")
+ROOT = Path(os.environ.get("WORKSPACE", "/path/to/workspace"))
+PHASE4_DIR = ROOT / "phase4_checking_results" / "results"
+DEFAULT_OUT = ROOT / "phase5_bootstrapping" / "bootstrap_results"
+MERGED_JSON = ROOT / "datasets" / "risk_radiorag_full_merged.json"
 DATASET_BASENAME = "risk_radiorag_checked.jsonl"
 ANSWER_LETTERS = ("A", "B", "C", "D", "E")
 K_OPTIONS = len(ANSWER_LETTERS)

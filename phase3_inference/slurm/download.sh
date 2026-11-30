@@ -6,7 +6,7 @@
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=64G
 #SBATCH --time=24:00:00
-#SBATCH --output=/hnvme/workspace/unrz108h-llm_hub/logs/download-%x-%j.out
+#SBATCH --output=${WORKSPACE}/phase3_inference/logs/download-%x-%j.out
 
 # Cache/tmp configuration
 export TMPDIR=${TMPDIR:-/tmp}
@@ -25,7 +25,7 @@ export HF_TOKEN="${HF_TOKEN:-}"
 SIF=${WORKSPACE}/phase2_rag_context/rag_environment.sif
 MODELS_DIR=${MODELS_DIR}
 
-mkdir -p /hnvme/workspace/unrz108h-llm_hub/logs
+mkdir -p ${WORKSPACE}/phase3_inference/logs
 
 MODELS=(
     # Mistral
